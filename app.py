@@ -19,16 +19,70 @@ st.set_page_config(
 def load_css():
     st.markdown("""
     <style>
+    /* COMPLETE WHITE BACKGROUND - NUCLEAR OPTION */
+    .stApp {
+        background-color: white !important;
+        background: white !important;
+    }
+    
+    /* Force white background on all main containers */
+    .main {
+        background-color: white !important;
+    }
+    
+    .block-container {
+        background-color: white !important;
+    }
+    
+    /* DOWNLOAD BUTTON STYLING */
+    .stDownloadButton > button {
+        background-color: #92b7ee !important;
+        color: black !important;
+        border: 2px solid black !important;
+        border-radius: 8px !important;
+        font-weight: bold !important;
+        font-size: 16px !important;
+        padding: 12px 24px !important;
+        
+        transition: all 0.3s ease !important;
+    }
+    
+    .stDownloadButton > button:hover {
+        background-color: black !important;
+        color: white !important;
+        border-color: white !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+        font-weight: bold !important;
+    }
+    
+    /* Target all possible Streamlit containers */
+    section[data-testid="stMain"] {
+        background-color: white !important;
+    }
+    
+    div[data-testid="stAppViewContainer"] {
+        background-color: white !important;
+    }
+    
+    /* Remove any gradients or images */
+    .stApp {
+        background-image: none !important;
+        background: white !important;
+        color: #000000
+    }
+    
+    /* Your custom styles */
     .main-header {
         font-size: 3rem;
-        color: #1f77b4;
+        color: black;
         text-align: center;
         margin-bottom: 2rem;
         font-weight: bold;
     }
     .sub-header {
         font-size: 1.5rem;
-        color: #2e86ab;
+        color: black;
         margin-bottom: 1rem;
     }
     .summary-box {
@@ -37,19 +91,20 @@ def load_css():
         border-radius: 10px;
         border-left: 5px solid #1f77b4;
         margin: 1rem 0;
+        color:black;
     }
     .stats-box {
         background-color: #e8f4f8;
         padding: 1rem;
         border-radius: 8px;
         margin: 0.5rem 0;
-        color:black
     }
     .upload-section {
-        background-color: #1f77b4;
-        padding: 0.2rem;
-        border-radius: 1px;
-        border: .3px solid #255dd5;
+        background-color: white;
+        padding: 2rem;
+        border-radius: 10px;
+        border: 2px dashed #dee2e6;
+        color:black;
     }
     </style>
     """, unsafe_allow_html=True)
@@ -178,45 +233,61 @@ def main():
                         # Display statistics
                         if show_stats:
                             st.markdown("### 📊 Text Statistics")
+                            
+                            # Create proper columns for statistics
                             col_stat1, col_stat2, col_stat3, col_stat4 = st.columns(4)
                             
                             with col_stat1:
-                                st.markdown(f'<div class="stats-box">'
-                                          f'<h4>📝 Original</h4>'
-                                          f'<h3>{stats["original_words"]}</h3>'
-                                          f'<p>words</p>'
-                                          f'</div>', unsafe_allow_html=True)
+                                st.markdown(f"""
+                                <div style="background-color: #e8f4f8; padding: 1rem; border-radius: 8px; text-align: center; border: 1px solid #d1e7f0;">
+                                    <h4 style="margin: 0; color: #1f77b4; font-size: 14px;">📝 Original</h4>
+                                    <h3 style="margin: 5px 0; color: #000000; font-size: 24px;">{stats["original_words"]}</h3>
+                                    <p style="margin: 0; color: #666; font-size: 12px;">words</p>
+                                </div>
+                                """, unsafe_allow_html=True)
                             
                             with col_stat2:
-                                st.markdown(f'<div class="stats-box text-black">'
-                                          f'<h4>📊 Summary</h4>'
-                                          f'<h3>{stats["summary_words"]}</h3>'
-                                          f'<p>words</p>'
-                                          f'</div>', unsafe_allow_html=True)
+                                st.markdown(f"""
+                                <div style="background-color: #e8f4f8; padding: 1rem; border-radius: 8px; text-align: center; border: 1px solid #d1e7f0;">
+                                    <h4 style="margin: 0; color: #1f77b4; font-size: 14px;">📊 Summary</h4>
+                                    <h3 style="margin: 5px 0; color: #000000; font-size: 24px;">{stats["summary_words"]}</h3>
+                                    <p style="margin: 0; color: #666; font-size: 12px;">words</p>
+                                </div>
+                                """, unsafe_allow_html=True)
                             
                             with col_stat3:
                                 reduction = stats["reduction_percentage"]
-                                st.markdown(f'<div class="stats-box">'
-                                          f'<h4>📉 Reduction</h4>'
-                                          f'<h3>{reduction}%</h3>'
-                                          f'<p>less text</p>'
-                                          f'</div>', unsafe_allow_html=True)
+                                st.markdown(f"""
+                                <div style="background-color: #e8f4f8; padding: 1rem; border-radius: 8px; text-align: center; border: 1px solid #d1e7f0;">
+                                    <h4 style="margin: 0; color: #1f77b4; font-size: 14px;">📉 Reduction</h4>
+                                    <h3 style="margin: 5px 0; color: #000000; font-size: 24px;">{reduction}%</h3>
+                                    <p style="margin: 0; color: #666; font-size: 12px;">less text</p>
+                                </div>
+                                """, unsafe_allow_html=True)
                             
                             with col_stat4:
-                                st.markdown(f'<div class="stats-box">'
-                                          f'<h4>⏱️ Time</h4>'
-                                          f'<h3>{processing_time:.2f}s</h3>'
-                                          f'<p>processing</p>'
-                                          f'</div>', unsafe_allow_html=True)
+                                st.markdown(f"""
+                                <div style="background-color: #e8f4f8; padding: 1rem; border-radius: 8px; text-align: center; border: 1px solid #d1e7f0;">
+                                    <h4 style="margin: 0; color: #1f77b4; font-size: 14px;">⏱️ Time</h4>
+                                    <h3 style="margin: 5px 0; color: #000000; font-size: 24px;">{processing_time:.2f}s</h3>
+                                    <p style="margin: 0; color: #666; font-size: 12px;">processing</p>
+                                </div>
+                                """, unsafe_allow_html=True)
                         
-                        # Download option
-                        st.download_button(
-                            label="📥 Download Summary",
-                            data=summary,
-                            file_name="ai_summary.txt",
-                            mime="text/plain",
-                            use_container_width=True
-                        )
+                        # Download option with centered layout
+                        st.markdown("<br>", unsafe_allow_html=True)  # Add space
+                        col1, col2, col3 = st.columns([1, 2, 1])
+                        
+                        with col2:
+                            st.download_button(
+                                label="📥 Download Summary",
+                                data=summary,
+                                file_name="ai_summary.txt",
+                                mime="text/plain",
+                                use_container_width=True,
+                                key="download_summary"
+                            )
+                        st.markdown("<br>", unsafe_allow_html=True)  # Add space
                         
                     except Exception as e:
                         st.error(f"❌ Error generating summary: {str(e)}")
