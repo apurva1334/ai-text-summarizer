@@ -1,0 +1,95 @@
+/* Custom Styles for AI Text Summarizer */
+
+/* Main container */
+.main .block-container {
+    padding-top: 2rem;
+    max-width: 1200px;
+}
+
+/* Headers */
+h1, h2, h3 {
+    color: #1f77b4;
+    font-weight: 600;
+}
+
+/* Sidebar */
+.css-1d391kg {
+    background-color: #f8f9fa;
+}
+
+/* Buttons */
+.stButton>button {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.stButton>button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Text areas */
+.stTextArea textarea {
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    transition: border-color 0.3s ease;
+}
+
+.stTextArea textarea:focus {
+    border-color: #1f77b4;
+    box-shadow: 0 0 0 1px #1f77b4;
+}
+
+/* File uploader */
+.stFileUploader {
+    border: 2px dashed #f3f5f7;
+    border-radius: 10px;
+    padding: 2rem;
+    background-color: #f8f9fa;
+}
+
+/* Success messages */
+.stAlert {
+    border-radius: 8px;
+}
+
+/* Progress bars */
+.stProgress > div > div > div {
+    background-color: #1f77b4;
+}
+
+/* Radio buttons */
+.stRadio > div {
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.stRadio > div > label {
+    background-color: #6d9cca;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.stRadio > div > label:hover {
+    border-color: #1f77b4;
+}
+
+/* Sliders */
+.stSlider {
+    color: #1f77b4;
+}
+
+/* Expanders */
+.streamlit-expanderHeader {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Columns layout */
+.css-1r6slb0 {
+    gap: 2rem;
+}
