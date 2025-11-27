@@ -21,10 +21,10 @@
 **AI-Powered Text Summarizer** is a comprehensive NLP application that analyzes and condenses large volumes of text into concise, meaningful summaries.  
 Built with **Python**, **Streamlit**, and **Transformers**, it supports multiple input sources — text, files (PDF, DOCX, TXT), and website URLs — making it a versatile summarization tool for researchers, developers, and professionals.
 
-![Demo](https://ai-text-summarizer-y2tu6piznsuzrdpiacejhm.streamlit.app/)
+![Demo](https://ai-text-summarizer-y2tu6piznsuzrdpiacejhm.streamlit.app)
 
 ---
-
+## link --- https://ai-text-summarizer-y2tu6piznsuzrdpiacejhm.streamlit.app
 ## ✨ Features
 
 ### 🔄 Multi-Source Input
